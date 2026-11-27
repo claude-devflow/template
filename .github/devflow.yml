@@ -1,0 +1,30 @@
+# Claude駆動開発フローの設定。指定しない項目は共通ワークフローの既定値になる。
+# デフォルトブランチの内容だけが読まれる（PRのブランチで変えても反映されない）。
+
+# デフォルトブランチ（省略するとリポジトリの設定から取得する）
+default_branch: master
+
+# 承認者。省略するとリポジトリのオーナー（個人アカウントの場合）
+# organizationのリポジトリや、複数人で承認するときだけ指定する
+# （テンプレートはorganizationのリポジトリなので指定している。個人アカウントのアプリでは削除してよい）
+approvers: [makibishu]
+
+# 工程ごとのモデル（best / opus / sonnet / haiku）
+# models:
+#   plan: best
+#   implement: sonnet
+#   review: opus
+#   light: haiku
+
+# 工程ごとの --max-turns
+# max_turns:
+#   plan: 30
+#   implement: 100
+#   review: 30
+#   light: 10
+
+# CIの自動修正の上限（セルフレビュー後の修正で失敗した分も数える）
+# ci_fix_limit: 3
+
+# Claudeが1回の実行で起票できるIssueの数
+# issue_limit: 3

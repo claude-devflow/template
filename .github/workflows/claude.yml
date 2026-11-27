@@ -1,0 +1,33 @@
+# Claude駆動開発フローの呼び出し用ファイル。
+# 関係しそうなイベントを広めに受け取り、共通ワークフローを呼ぶだけ。反応するかどうかは共通ワークフロー側で判定する。
+# このファイルは setup.sh が管理する。手で変えたい場合は claude-devflow/workflow に改善Issueを立てる。
+name: claude
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+  id-token: write
+
+jobs:
+  devflow:
+    uses: claude-devflow/workflow/.github/workflows/devflow.yml@v1
+    with:
+      devflow_ref: v1
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      DEVFLOW_ISSUE_TOKEN: ${{ secrets.DEVFLOW_ISSUE_TOKEN }}

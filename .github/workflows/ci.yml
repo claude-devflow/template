@@ -1,0 +1,23 @@
+# CI。名前の「CI」は呼び出し用ファイル（claude.yml）の workflow_run が参照しているので変えない。
+# 中身は最初の要件定義でClaudeが技術スタックに合わせて書き換える。
+# デプロイ用のシークレットはここでは参照しない。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "CIが未設定です。最初の要件定義でlint・テストを追加します"
