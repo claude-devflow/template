@@ -10,13 +10,14 @@ default_branch: master
 approvers: [makibishu]
 
 # 工程ごとのモデル（best / opus / sonnet / haiku）
-# plan と implement の auto は、計画の前に triage のモデルがIssueを読んで選ぶ
+# plan・implement・self_review の auto は、計画の前に triage のモデルがIssueを読んで選ぶ
 # models:
 #   triage: opus
 #   plan: auto
 #   implement: auto
 #   implement_max: opus   # 判定で選ぶ実装のモデルの上限。best にするとfableで実装することがある
-#   review: opus
+#   self_review: auto     # セルフレビュー。auto は判定で選ぶ（実装のモデル以上）
+#   review: opus          # [REVIEW REQUEST] で頼まれたレビュー
 #   light: haiku
 
 # 工程ごとの --max-turns
