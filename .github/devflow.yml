@@ -15,6 +15,7 @@ approvers: [makibishu]
 #   triage: opus
 #   plan: auto
 #   implement: auto
+#   implement_max: opus   # 判定で選ぶ実装のモデルの上限。best にするとfableで実装することがある
 #   review: opus
 #   light: haiku
 
