@@ -10,9 +10,11 @@ default_branch: master
 approvers: [makibishu]
 
 # 工程ごとのモデル（best / opus / sonnet / haiku）
+# plan と implement の auto は、計画の前に triage のモデルがIssueを読んで選ぶ
 # models:
-#   plan: best
-#   implement: sonnet
+#   triage: opus
+#   plan: auto
+#   implement: auto
 #   review: opus
 #   light: haiku
 
